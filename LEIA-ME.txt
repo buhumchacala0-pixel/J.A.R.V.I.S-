@@ -1,0 +1,31 @@
+J.A.R.V.I.S — pacote PWA
+
+Arquivos:
+- manifest.json: identidade e configuração de instalação.
+- sw.js: cache básico para funcionamento offline dos arquivos locais.
+- icon-192.png e icon-512.png: ícones do aplicativo.
+
+IMPORTANTE:
+O HTML original do J.A.R.V.I.S não foi incluído neste pacote porque ele foi colado como texto na conversa, não enviado como arquivo editável. Para concluir, salve o HTML original como index.html nesta mesma pasta.
+
+No <head> do index.html, inclua:
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#02060f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+Antes de </body>, inclua:
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+  });
+}
+</script>
+
+Para instalar:
+1. Publique todos os arquivos juntos em um site HTTPS (por exemplo, GitHub Pages).
+2. Abra o endereço no Chrome do Android.
+3. Use o menu ⋮ e escolha "Instalar app" ou "Adicionar à tela inicial".
+
+A janela flutuante dentro da página não cria uma sobreposição sobre outros aplicativos Android. Isso exigiria um app Android nativo com permissão de sobreposição.
